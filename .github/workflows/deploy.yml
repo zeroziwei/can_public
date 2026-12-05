@@ -1,0 +1,69 @@
+name: Publish notes to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: jackyzha0/quartz
+          ref: b7583817fe77d09b83bc3c0bfc5a3882c1bd798a
+          path: .quartz
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: .quartz/package-lock.json
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@v5
+      - name: Set website address
+        env:
+          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          p = Path('quartz.config.yaml')
+          url = re.sub(r'^https?://', '', os.environ['PAGES_BASE_URL']).rstrip('/')
+          p.write_text(re.sub(r'^  baseUrl:.*$', '  baseUrl: ' + json.dumps(url), p.read_text(), flags=re.M))
+          PY
+      - name: Install Quartz
+        working-directory: .quartz
+        run: npm ci --no-audit --no-fund
+      - name: Build website
+        working-directory: .quartz
+        run: node quartz/bootstrap-cli.mjs build --config ../quartz.config.yaml --directory ../content --output ../public --concurrency 2
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

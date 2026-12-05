@@ -1,0 +1,30 @@
+extends: default
+configuration:
+  pageTitle: Omni 的学习笔记
+  pageTitleSuffix: ""
+  locale: zh-CN
+  baseUrl: localhost:8080
+  analytics: null
+  theme:
+    fontOrigin: local
+    typography:
+      header: "system-ui, sans-serif"
+      body: "system-ui, sans-serif"
+      code: "ui-monospace, monospace"
+  links:
+    markdownLinkResolution: shortest
+plugins:
+  - source: "@quartz-community/cname"
+    enabled: false
+  - source: "@quartz-community/og-image"
+    enabled: false
+  - source: "@quartz-community/created-modified-date"
+    options:
+      priority: [frontmatter, filesystem]
+  - source: "@quartz-community/footer"
+    options:
+      links:
+        GitHub: https://github.com/zeroziwei/can_public
+        Discord Community: null
+  - source: "@quartz-community/note-properties"
+    enabled: false

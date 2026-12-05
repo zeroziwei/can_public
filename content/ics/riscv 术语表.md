@@ -1,0 +1,13 @@
+- [[寄存器]]
+	- x0 : 0 寄存器
+	- x2:  sp (栈指针)  栈向**低地址**增长：分配栈空间时先减小 `sp`，释放时再增大它。
+	- **[[CSR]]** **控制与状态寄存器** 
+- 指令
+	- csrrw: Read and Write，读出旧值，并把 CSR 整体写成新值——`csrrw` 
+	- csrrs: Read and Set，读出旧值，并把指定的位设为 1——`csrrs`
+	- ecall： **请求环境服务，触发一个同步异常。**
+	- mret ： **从机器模式陷阱处理程序返回。**
+- 指令读法
+	- rd : **register** **destination**
+	- rs1:  **register** **source**  1 = 第一个源寄存器
+	- src1:  source 第一个源操作数
