@@ -1,6 +1,11 @@
 ---
 flashcards:
-  q-rf9x: { nid: 1796462087259, hash: fnaew4iq, sync: v2dyvzem }
+  q-rf9x:
+    nid: 1796462087259
+    hash: fnaew4iq
+    sync: v2dyvzem
+created: 2026-11-19T10:20
+updated: 2026-12-08T20:12
 ---
 >[!note] take away message
 >GDB 读 ELF 的符号/调试信息 → 帮你看懂程序 
@@ -125,7 +130,7 @@ ELF 文件
 ## elf header
 
 ![[Pasted image 20261119114819.png]]
-可以。下面直接使用你现有的 dummy-riscv32-nemu.elf（本地源码），这是刚从文件中读取的真实内容。
+可以。下面直接使用你现有的 `am-kernels/tests/cpu-tests/build/dummy-riscv32-nemu.elf`，这是刚从文件中读取的真实内容。
 
 **`Elf32_Ehdr` 对应文件开头的 52 字节。**
 
@@ -242,7 +247,7 @@ xxd -g 1 -l 52 \
 
 ## section header 
 
-可以。下面使用刚刚读取的 dummy-riscv32-nemu.elf（本地源码），选取 **第 5 个节表项 `.symtab`**，完整拆开这十个字段。
+可以。下面使用刚刚读取的 `am-kernels/tests/cpu-tests/build/dummy-riscv32-nemu.elf`，选取 **第 5 个节表项 `.symtab`**，完整拆开这十个字段。
 
 **先定位这个结构体在文件中的位置。**
 
@@ -462,5 +467,20 @@ shdrs[1].sh_link == 0;
 > [!CARD]- ELF 中，符号表通过什么信息确定配套的符号名称字符串表？
 > 符号表节头的 `sh_link`；其值是配套字符串表在节头表中的下标。
 ^q-rf9x
+
+> [!CARD]- ELF 中，`e_shoff` 与节头的 `sh_offset` 分别表示什么位置？
+> `e_shoff` 是整张节头表在文件中的字节偏移；`sh_offset` 是某一个节的内容在文件中的字节偏移。
+
+> [!CARD]- ELF 中，`e_shentsize`、`sh_entsize`、`sh_size` 分别表示什么大小？
+> `e_shentsize` 是一个节头表项（`Elf32_Shdr`）的大小；`sh_entsize` 是当前节每个表项（如符号项）的大小；`sh_size` 是当前节整个内容的大小。
+
+> [!CARD]- ELF 中 `.shstrtab` 和 `.strtab` 分别保存什么？
+> `.shstrtab` 保存节名（`.text`、`.symtab` 等）；`.strtab` 保存符号名（`main`、`_start` 等）。
+
+> [!CARD]- 节头的 `sh_name` 配合文件头哪个字段，如何得到节名？
+> 用 `e_shstrndx` 找到 `.shstrtab` 的节头，再从 `sh_offset + sh_name` 处读取；`sh_name` 是名字在表内的偏移。
+
+> [!CARD]- 符号表项 `st_name` 如何配合 `sh_link` 得到符号名？
+> 用符号表节头的 `sh_link` 找到配套 `.strtab` 节头，再从 `.strtab` 内容 + `st_name` 处读取。
 
 

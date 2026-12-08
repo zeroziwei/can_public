@@ -1,6 +1,9 @@
-- [[elf]]
-- [[AM 编译运行]]
-- 
+---
+created: 2026-11-18T11:12
+updated: 2026-12-08T20:22
+---
+
+- [[PA1]]  NEMU → sdb 简易调试器
 - [[PA2]]  NEMU → AM → 一个直接运行的程序
 - [[PA3]]  NEMU → AM → Nanos-lite → 用户程序
 

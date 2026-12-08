@@ -1,16 +1,61 @@
+---
+created: 2026-11-14T16:22
+updated: 2026-12-08T20:19
+---
 ## PA2 具体实现
 
-- [[实现库函数]]
-- [[串口]]
-- [[时钟设备]]
-	- [[时钟设备是怎么被加载的]]
-- [[键盘事件]]
-- [[视频绘图]]
-- [[打字小游戏]]
-- [[指令环形缓冲区]]
-- [[mtrace]]
-- [[ftrace]]
-- [[difftest]]
+### 1. 指令实现（RV32IM 全部）
+
+执行框架：
+- `inst_fetch` 取指并维护 `s->snpc += 4`；
+- `decode_exec` 开头默认 `s->dnpc = s->snpc`，只有跳转类指令改写 dnpc；
+- `exec_once` 末尾才 `cpu.pc = s->dnpc`。
+- 规则用 INSTPAT 模式匹配，写法坑见 [[INSTPAT 规则编写要注意什么：放在 inv 前、模式串 32 位、多语句包花括号]]
+- 译码宏见 [[decode_operand]]。
+
+按组实现、每组一份批量对拍脚本（`generate_*_bin.py` + 自写 `test_expr` 命令）：
+
+| 组 | 指令 | 新机制 | 自测 |
+|---|---|---|---|
+| 算术 | addi、add、sub、lui | 新增 TYPE_R；lui 的 immU 已含 <<12，执行不再左移 | 9/9 ×3 |
+| 访存 | lw、sw | I/S 型复用，宽度 4 字节；sw 中 src1+imm 是地址、src2 是数据 | 17/17 |
+| 分支 | bne、beq | 新增 TYPE_B，immB 分散位拼接 + 13 位符号扩展；首次 dnpc ≠ snpc | 9/9、11/11 |
+| 跳转 | jal、jalr | 新增 TYPE_J，21 位符号扩展；返回地址用 snpc；jalr 目标 `(src1+imm)&~1` | 14/14 |
+| 逻辑 | and/or/xor/andi/ori/xori | 用 `& \| ^` 而非 `&& \|\|`；xori -1 即按位取反 | 38/38 |
+| 移位 | sll/srl/sra/slli/srli/srai | 移位量取低 5 位；sra 先转 sword_t；结果必须写 R(rd) 不是 src1 | 209/209 |
+| 比较 | slt/sltu/slti/sltiu/blt/bge/bltu/bgeu | 有符号比较两侧都转，见 [[为什么有符号比较必须两侧都转：只转一侧会被 C 转回无符号]] | 105/105 |
+| 访存宽度 | lb/lh/lhu/sh | lb/lh 用 SEXT 符号扩展，lhu 零扩展；sh 是写方向 `Mw(addr,2,src2)` | 36/36 |
+| 乘法 | mul/mulh/mulhsu/mulhu | 先扩 64 位再乘（先 32 位乘会丢高位）；mulhsu 第一操作数有符号 | 201/201 |
+| 除法 | div/divu/rem/remu | 除零、INT_MIN÷−1 两个特判在 C 运算前处理（避免 UB）；向零取整 | 257/257 |
+
+里程碑：官方 `dummy` 首跑（13 条指令，GOOD TRAP at 0x80000030，ret 首次参与真实 C 程序返回）→ 8 项批量 PASS → 全量 35 项 cpu-tests：33 过，string/hello-str 因 klib 未实现挂（不是指令错误，见 [[为什么要自己写库函数：编译器只生成调用，函数体要由库提供]]）。
+
+### 2. C 运行环境（klib）
+
+位置 `abstract-machine/klib/`，补完后 string/hello-str 及自写补充测试全过：
+
+- 字符串组：strlen/strcpy/strcat/strcmp， strncpy/strncmp 的边界见 [[实现库函数]]
+- 内存组：memcpy/memmove（重叠两方向）/memset/memcmp（不因零字节停止）
+- 格式化：sprintf/vsprintf/snprintf/vsnprintf，%d 拆位倒序、INT_MIN 用 `0u-(unsigned)` 处理；printf 经 putch 走串口
+
+### 3. 设备 I/O（IOE）
+
+NEMU 侧设备已在框架中，我补的是 AM 侧 `__am_*` 接口函数（调用链：`io_read` 宏 → `ioe_read` 查 lut 函数指针表 → `__am_*`，见 [[设备]]）：
+
+- [[串口]]（0xa00003f8）：putch → outb；hello 看不到输出的坑是 NEMUFLAGS 覆盖日志参数
+- [[时钟设备]]（0xa0000048）：先读高位触发采样再读低位，`((uint64_t)high<<32)|low`；AM 侧 boot_time 起点相减，见 [[时钟设备是怎么被加载的]]
+- [[键盘事件]]（0xa0000060）：inl 一次消费一个事件，bit15 按下标记；轮询模型
+- [[视频绘图]]：宽高打包 `(w<<16)|h`；fbdraw 源/目的行宽不同；sync 标记 + `vga_update_screen()` 刷新
+- [[打字小游戏]]：计时/键盘/绘图三接口串联，验收目标
+
+### 4. 调试基础设施
+
+- [[指令环形缓冲区]]：16 槽固定空间保留最近现场，与 itrace 互补；记录时机提前到取指后执行前；test_iringbuf.py 9/9
+- [[mtrace]]：Kconfig 新增 MTRACE 开关；paddr_read/write 两分支汇合公共日志点，设备只读一次；test_mtrace.py 8/8
+- [[ftrace]]：解析 ELF 符号表（sh_link 找配套 strtab），按 ra 约定识别 call/ret，缩进打印；test_ftrace.py 20/20
+- [[difftest]]：原理已学（DUT=NEMU、REF=Spike 逐指令比对），**明确跳过待补**
+
+阶段全景见 [[ics2026 学习历程]]。
 
 ## PA2 最终测试 
 

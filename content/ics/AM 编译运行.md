@@ -1,3 +1,7 @@
+---
+created: 2026-12-04T10:16
+updated: 2026-12-08T20:12
+---
 这条命令把前面你手动做的 **“编译 → 链接 → 提取 `.bin` → 启动 NEMU”** 自动串起来了。
 
 ```
@@ -8,7 +12,7 @@ make -C am-kernels/kernels/typing-game ARCH=riscv32-nemu run
 
 **1. 进入打字游戏目录，读取 Makefile**
 
-`-C am-kernels/kernels/typing-game` 表示让 Make 在这个目录工作。这里的 Makefile (line 1)（本地源码） 只有三行：
+`-C am-kernels/kernels/typing-game` 表示让 Make 在这个目录工作。这里的 `am-kernels/kernels/typing-game/Makefile:1` 只有三行：
 
 ```
 NAME = typing-game
@@ -74,7 +78,7 @@ typing-game-riscv32-nemu.bin
 
 **5. 启动 NEMU，加载这个 `.bin`**
 
-`run` 最后会执行 nemu.mk (line 29)（本地源码） 中的规则：
+`run` 最后会执行 `abstract-machine/scripts/platform/nemu.mk:29` 中的规则：
 
 ```
 $(MAKE) -C $(NEMU_HOME) ISA=$(ISA) run \

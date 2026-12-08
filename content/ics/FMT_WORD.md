@@ -1,3 +1,7 @@
+---
+created: 2026-11-19T15:07
+updated: 2026-12-08T20:12
+---
 我们从当前配置出发，一直展开到最后。你的 `CONFIG_ISA64` **没有定义**，因此 `FMT_WORD` 最终选择 32 位的格式：
 
 ```
@@ -14,7 +18,7 @@
 
 ### 1. 从 `FMT_WORD` 开始
 
-common.h (line 40)（本地源码） 中定义：
+`nemu/include/common.h:40` 中定义：
 
 ```
 #define FMT_WORD \
@@ -47,7 +51,7 @@ CONFIG_ISA64 未定义 → "0x%08"  PRIx32
 
 ### 2. 展开 `MUXDEF`
 
-macro.h (line 49)（本地源码） 中：
+`nemu/include/macro.h:49` 中：
 
 ```
 #define MUXDEF(macro, X, Y) \

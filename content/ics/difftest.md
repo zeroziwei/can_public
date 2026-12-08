@@ -1,3 +1,7 @@
+---
+created: 2026-11-19T17:19
+updated: 2026-12-08T19:37
+---
 DiffTest 的核心是：让 NEMU 和参考模拟器执行相同程序，每执行一条指令，就比较两边的状态。
 
 在 RV32 项目里，参考模拟器使用 Spike。NEMU 是被测实现，简称 DUT；Spike 是参考实现，简称 REF。课程文档 (https://nju-projectn.github.io/ics-pa-gitbook/ics2026/2.4.html)
@@ -65,3 +69,14 @@ bool isa_difftest_checkregs(CPU_state *ref_r, vaddr_t pc) {
 这里继续检查所有寄存器，能在一次报错中看到多个差异。
 
 先完成这个函数。当前 DiffTest 尚未开启，Spike 也尚未准备好；下一步我们再配置参考模型，然后整组测试。
+
+## Anki 卡片
+
+> [!CARD]- DiffTest 的核心机制是什么？
+> 让 NEMU 和参考模拟器跑同一程序，每执行一条指令比较两边状态。
+
+> [!CARD]- DiffTest 中 DUT 和 REF 分别指谁？
+> DUT 是被测的 NEMU；REF 是参考实现（RV32 项目用 Spike）。
+
+> [!CARD]- DiffTest 每条指令后比较什么？
+> 通用寄存器和 PC。

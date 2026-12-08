@@ -1,5 +1,7 @@
 ---
 source: https://docs.riscv.org/reference/isa/v20260120/priv/priv-csrs.html
+created: 2026-11-20T15:52
+updated: 2026-12-08T19:37
 ---
 
 ```
@@ -53,3 +55,23 @@ static word_t *csr_ptr(uint32_t addr) {
     
 
 **一句话概括：**这一节是在建立 CSR 的“访问规则体系”——地址怎么分配、权限怎么判断、字段怎么读写，以及虚拟化和不同位宽下如何保持行为一致。
+
+## Anki 卡片
+
+> [!CARD]- RISC-V 的 mtvec 回答什么问题？
+> 接下来去哪里处理异常（陷阱入口基址）。
+
+> [!CARD]- RISC-V 的 mepc 回答什么问题？
+> 发生异常时执行到哪条指令，返回时从哪继续。
+
+> [!CARD]- RISC-V 的 mcause 回答什么问题？
+> 为什么进入异常处理（陷阱原因）。
+
+> [!CARD]- RISC-V 的 mstatus 回答什么问题？
+> 当前机器状态、返回时要恢复哪些状态。
+
+> [!CARD]- CSR 指令用什么定位目标寄存器？最多多少个？
+> 指令中的 12 位 CSR 地址，最多 4096 个。
+
+> [!CARD]- 权限不足访问 CSR、或写只读 CSR，会怎样？
+> 可能引发异常。

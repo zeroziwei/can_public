@@ -1,3 +1,7 @@
+---
+created: 2026-11-17T11:51
+updated: 2026-12-08T20:12
+---
 **NEMU 模拟硬件，AM 把操作这些硬件的方式封装成统一接口，供上层程序调用。**
 
 拿“输出一个字符”顺着走一遍：
@@ -12,7 +16,7 @@ NEMU       模拟串口设备，处理这次写入，输出 A
 
 所以你说的“给上层接口”，更准确地说是 **“给上层程序提供接口”**。PA2 的游戏可以调用这些接口，PA3 的 Nanos-lite 也可以。换一个硬件平台时，只要 AM 在那个平台上也实现了 `putch()`，上层这行 `putch('A')` 就可以照旧。
 
-AM 在 `am.h` 里把硬件能力分成 **五组接口**。可以从你熟悉的打字游戏记起：游戏要读键盘、看时间、画屏幕，这三件事都属于 **IOE**。到了 PA3，你正在看的 `yield()` 属于另一组，叫 **CTE**。am.h（本地源码）
+AM 在 `am.h` 里把硬件能力分成 **五组接口**。可以从你熟悉的打字游戏记起：游戏要读键盘、看时间、画屏幕，这三件事都属于 **IOE**。到了 PA3，你正在看的 `yield()` 属于另一组，叫 **CTE**。`abstract-machine/am/include/am.h`
 
 |接口组|它让上层能做什么|代表接口|
 |---|---|---|
@@ -22,9 +26,9 @@ AM 在 `am.h` 里把硬件能力分成 **五组接口**。可以从你熟悉的�
 |**VME** 虚拟内存|建立地址空间，指定某个虚拟页映射到哪个物理页|`protect()`、`map()`|
 |**MPE** 多处理器|查询有几个 CPU、当前在哪个 CPU 上执行，以及原子地交换一个整数|`cpu_count()`、`cpu_current()`、`atomic_xchg()`|
 
-**“抽象”具体是什么意思？** 看一个最小的例子。上层调用 `putch('A')`，只需要表达“输出字符 `A`”。在你当前的 NEMU 平台上，AM 把它实现为 `outb(SERIAL_PORT, ch)`，也就是向模拟串口写一个字节。**上层知道要做什么，平台相关的做法写在 AM 里面。** trm.c（本地源码）
+**“抽象”具体是什么意思？** 看一个最小的例子。上层调用 `putch('A')`，只需要表达“输出字符 `A`”。在你当前的 NEMU 平台上，AM 把它实现为 `outb(SERIAL_PORT, ch)`，也就是向模拟串口写一个字节。**上层知道要做什么，平台相关的做法写在 AM 里面。** `abstract-machine/am/src/platform/nemu/trm.c`
 
-再回到 Nanos-lite 的 `main()`，现在有两行可以直接认出来：`init_device()` 里面调用 `ioe_init()`，接入的是 **IOE**；启用 `HAS_CTE` 后，`init_irq()` 里面调用 `cte_init(do_event)`，接入的是 **CTE**。读当前这段启动代码，先抓住这两组就够了。device.c（本地源码） · irq.c（本地源码）
+再回到 Nanos-lite 的 `main()`，现在有两行可以直接认出来：`init_device()` 里面调用 `ioe_init()`，接入的是 **IOE**；启用 `HAS_CTE` 后，`init_irq()` 里面调用 `cte_init(do_event)`，接入的是 **CTE**。读当前这段启动代码，先抓住这两组就够了。`nanos-lite/src/device.c` · `nanos-lite/src/irq.c`
 
 
 ---
@@ -87,7 +91,7 @@ putch('A');
 | `halt()` | 将程序退出码交给 NEMU，结束客户程序 |
 | 设备接口 | 读取时间、键盘，向屏幕绘图等；这些正由你逐步补齐 |
 
-你的实际启动代码在 start.S（本地源码）：
+你的实际启动代码在 `abstract-machine/am/src/riscv/nemu/start.S`：
 
 ```asm
 _start:
@@ -96,7 +100,7 @@ _start:
   call _trm_init
 ```
 
-随后，trm.c（本地源码） 接着执行：
+随后，`abstract-machine/am/src/platform/nemu/trm.c` 接着执行：
 
 ```c
 void _trm_init() {

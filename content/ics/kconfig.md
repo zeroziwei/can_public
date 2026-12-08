@@ -1,3 +1,7 @@
+---
+created: 2026-12-02T15:19
+updated: 2026-12-08T20:12
+---
 ```
 Kconfig：描述配置项和规则
     ↓
@@ -31,7 +35,7 @@ mconf：显示菜单，让用户选择
          
 **看一个真实的配置项**
 
-打开 nemu/Kconfig (line 117)（本地源码）：
+打开 `nemu/Kconfig:117`：
 
 ```
 config CC_DEBUG
@@ -71,7 +75,7 @@ default n
 make menuconfig
 ```
 
-背后的关键规则位于 scripts/config.mk (line 44)（本地源码）：
+背后的关键规则位于 `nemu/scripts/config.mk:44`：
 
 ```
 menuconfig: $(MCONF) $(CONF) $(FIXDEP)
@@ -121,7 +125,7 @@ CONFIG_CC_DEBUG=y
 CONFIG_CC_DEBUG=y
 ```
 
-NEMU 的 Makefile (line 22)（本地源码） 会读取它：
+NEMU 的 `nemu/Makefile:22` 会读取它：
 
 ```
 -include $(NEMU_HOME)/include/config/auto.conf
@@ -170,7 +174,7 @@ CONFIG_DEVICE=y
 #define CONFIG_DEVICE 1
 ```
 
-你的 paddr.c (line 63)（本地源码） 就用到了它：
+你的 `nemu/src/memory/paddr.c:63` 就用到了它：
 
 ```
 #ifdef CONFIG_DEVICE
@@ -205,9 +209,23 @@ config ITRACE
 你可以先运行这条只读命令，对照当前的三个文件：
 
 ```
-cd /home/orange/codes/ics2026/ics-pa/nemu
+cd "$NEMU_HOME"
 rg -n 'CC_DEBUG|CONFIG_DEVICE' \
   .config include/config/auto.conf include/generated/autoconf.h
 ```
 
 最后留一个小问题：**如果只在 `autoconf.h` 里手工添加 `#define CONFIG_CC_DEBUG 1`，Makefile 会自动给编译命令加上 `-ggdb3` 吗？为什么？**
+
+## Anki 卡片
+
+> [!CARD]- Kconfig 文件和 .config 各保存什么？
+> Kconfig 保存选项规则（类型/默认值/依赖）；.config 保存当前选择。
+
+> [!CARD]- auto.conf 生成给谁用？
+> Makefile（作为变量控制编译参数、源文件选择）。
+
+> [!CARD]- autoconf.h 生成给谁用？
+> C 代码（作为宏控制条件编译）。
+
+> [!CARD]- `.config` 里 `# CONFIG_X is not set` 是什么意思？
+> 配置工具记录“该项未开启”的约定格式，不是普通注释。

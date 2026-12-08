@@ -1,3 +1,7 @@
+---
+created: 2026-11-24T16:23
+updated: 2026-12-08T19:37
+---
 下一组是 **VFS：让文件表决定“怎样读写这个文件”**。先把串口写入接进去。[对应讲义](https://nju-projectn.github.io/ics-pa-gitbook/ics2026/3.4.html)
 
 现在 `fs_write()` 会检查：
@@ -80,3 +84,14 @@ write(1, "Hi", 2)
 ```
 
 我已给之前的文件测试工程补上 `device.c` 依赖，没有运行构建或测试。你先完成这三处，我们检查后一起验证串口输出和普通文件写入。
+
+## Anki 卡片
+
+> [!CARD]- VFS 抽象的是什么？
+> 各真实文件系统的差异，用一组统一 API 描述文件操作。
+
+> [!CARD]- Nanos-lite 的 VFS 靠什么决定“这个文件怎么读写”？
+> Finfo 中的 read/write 函数指针。
+
+> [!CARD]- Finfo 的读写函数指针为 NULL 表示什么？
+> 普通文件，走 ramdisk API 读写。

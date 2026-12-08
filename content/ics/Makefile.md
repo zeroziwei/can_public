@@ -1,3 +1,7 @@
+---
+created: 2026-12-02T17:12
+updated: 2026-12-08T20:12
+---
 ```
 $(Q)$(MAKE) $(silent) -C $(KCONFIG_PATH) NAME=conf
 ```
@@ -6,7 +10,7 @@ $(Q)$(MAKE) $(silent) -C $(KCONFIG_PATH) NAME=conf
 
 先把变量代进去，后面就容易理解了。
 
-在 scripts/config.mk (line 24)（本地源码） 中：
+在 `nemu/scripts/config.mk:24` 中：
 
 ```
 Q            := @
@@ -23,7 +27,7 @@ $(Q)$(MAKE) $(silent) -C $(KCONFIG_PATH) NAME=conf
 展开后相当于：
 
 ```
-@make -s -C /home/orange/codes/ics2026/ics-pa/nemu/tools/kconfig NAME=conf
+@make -s -C nemu/tools/kconfig NAME=conf
 ```
 
 下面逐个拆开。
@@ -168,7 +172,7 @@ make NAME=conf  # 设置 NAME 变量，没有显式指定目标
 
 那么，没有指定目标，它到底构建什么？要继续看子 Makefile。
 
-tools/kconfig/Makefile (line 14)（本地源码） 根据 `NAME` 选择源文件：
+`nemu/tools/kconfig/Makefile:14` 根据 `NAME` 选择源文件：
 
 ```
 ifeq ($(NAME),conf)
@@ -187,7 +191,7 @@ endif
 include $(NEMU_HOME)/scripts/build.mk
 ```
 
-在 scripts/build.mk (line 1)（本地源码） 中：
+在 `nemu/scripts/build.mk:1` 中：
 
 ```
 .DEFAULT_GOAL = app

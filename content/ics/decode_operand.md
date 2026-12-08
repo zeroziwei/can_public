@@ -1,3 +1,7 @@
+---
+created: 2026-11-14T15:54
+updated: 2026-12-08T20:12
+---
 这里叠在一起的是 **C 函数调用、指针、宏展开**。我们用 `add` 把它拆开看。
 
 先还原一下原来的拼写，里面都是下划线 `_`：
@@ -9,7 +13,7 @@ __VA_ARGS__;                                                                \
 
 **1. 先看它所在的完整宏**
 
-源码中的定义 (line 105)（本地源码） 是：
+`nemu/src/isa/riscv32/inst.c:105` 是：
 
 ```
 #define INSTPAT_MATCH(s, name, type, ...)                       \
@@ -52,7 +56,7 @@ concat(TYPE_, R)
 TYPE_R
 ```
 
-`concat` 也是宏，定义在 macro.h (line 32)（本地源码）：
+`concat` 也是宏，`nemu/include/macro.h:32`：
 
 ```
 #define concat_temp(x, y) x ## y
@@ -182,5 +186,26 @@ R(rd) = src1 + src2
 ```
 #define SUM(a, b) ((a) + (b))
 ```
+
+## 易错点：改 src1 不会改寄存器
+
+> [!question] 当时卡在哪
+> 移位组六条指令全写成 `src1 = src1 << (src2 & 0x1f);`，测试发现寄存器没变。
+
+`src1` 只是本次译码读出的**局部变量快照**（`src1 = R(rs1)` 复制出来的值），改它不会改 CPU 寄存器。结果必须写回 `R(rd)`：
+
+```c
+R(rd) = src1 << (src2 & 0x1f);          // sll
+R(rd) = (sword_t)src1 >> (src2 & 0x1f); // sra：先转有符号再算术右移
+R(rd) = src1 >> (imm & 0x1f);           // srli
+R(rd) = (sword_t)src1 >> (imm & 0x1f);  // srai
+```
+
+配套要点：
+
+- RV32 移位量取低 5 位（`& 0x1f`）：寄存器移位量 32 实际移 0 位、33 移 1 位。
+- 立即数版本也要 `imm & 0x1f`：immI() 读整个 [31:20] 字段，srai 移 1 位时 imm=0x401，含区分右移类型的高位编码，直接用完整 imm 会错。
+
+相关：[[INSTPAT 规则编写要注意什么：放在 inv 前、模式串 32 位、多语句包花括号]]
 
 所以这里的 `\` 只负责让宏定义跨行，运行时没有对应的操作。

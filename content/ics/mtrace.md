@@ -1,3 +1,7 @@
+---
+created: 2026-11-18T11:10
+updated: 2026-12-08T20:12
+---
 这组 **9/9 通过**，环形缓冲区完成了。
 
 下一组做 **`mtrace`：内存访问跟踪**。比如执行：
@@ -34,7 +38,7 @@ lw/sw → vaddr_read/write → paddr_read/write
 
 先补一个配置开关，让它能随时关闭。
 
-打开 nemu/Kconfig（本地源码），在 `ITRACE_COND` 配置块之后、`DIFFTEST` 之前添加：
+打开 `nemu/Kconfig:149`，在 `ITRACE_COND` 配置块之后、`DIFFTEST` 之前添加：
 
 ```kconfig
 config MTRACE
