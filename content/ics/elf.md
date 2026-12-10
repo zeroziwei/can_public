@@ -5,7 +5,7 @@ flashcards:
     hash: fnaew4iq
     sync: v2dyvzem
 created: 2026-11-19T10:20
-updated: 2026-12-08T20:12
+updated: 2026-12-09T15:48
 ---
 >[!note] take away message
 >GDB 读 ELF 的符号/调试信息 → 帮你看懂程序 
@@ -482,5 +482,9 @@ shdrs[1].sh_link == 0;
 
 > [!CARD]- 符号表项 `st_name` 如何配合 `sh_link` 得到符号名？
 > 用符号表节头的 `sh_link` 找到配套 `.strtab` 节头，再从 `.strtab` 内容 + `st_name` 处读取。
+
+## 相关
+
+- [[ELF 术语入座表]]——缩写全称与系统位置速查（x86-64 视角补充）
 
 
