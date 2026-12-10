@@ -1,6 +1,6 @@
 ---
 created: 2026-12-02T15:19
-updated: 2026-12-08T20:12
+updated: 2026-12-10T20:28
 ---
 ```
 Kconfig：描述配置项和规则
@@ -215,6 +215,14 @@ rg -n 'CC_DEBUG|CONFIG_DEVICE' \
 ```
 
 最后留一个小问题：**如果只在 `autoconf.h` 里手工添加 `#define CONFIG_CC_DEBUG 1`，Makefile 会自动给编译命令加上 `-ggdb3` 吗？为什么？**
+
+## 实验与延伸（2026-12-09 补充）
+
+- **已实证**：关掉 TRACE 再跑 syncconfig，ITRACE/MTRACE/TRACE_START/TRACE_END/ITRACE_COND 在三个文件里**全部整行消失**，不是压回 not set（「压回 not set」的预测被实测推翻）。过程与真实输出见 [[kconfig 闭环实验会话历程]]。机制解释（推断）：依赖不满足 → 选项不可见 → 无「选择」可记。
+- 关闭为什么必须整行不写：Makefile 的 `$(if)` 判非空不判真假，写 `=n`/`=0` 反而关不掉 → [[为什么关闭的配置项整行消失而不是写 n：$(if) 判非空不判真假，写 =n 反而关不掉]]
+- 手工改生成物必被覆盖、手工改 `.config` 会活 → [[为什么手工改 auto.conf 会消失而改 .config 不会：生成物每次整个重写，输入才是源头]]
+- 易混点记忆钩子：看语法认消费者（`=y`→make、`#define`→C，`.h` 只能是 C）；动词分工：mconf 显示/保存，conf 生成；没有选择时，规则里的默认值说了算。
+- CC_DEBUG → `-Og -ggdb3` 编译参数链**仍为推演**，可 `make -n | grep Og` 干跑补证。
 
 ## Anki 卡片
 
