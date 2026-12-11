@@ -1,6 +1,23 @@
 ---
 created: 2026-12-02T15:19
-updated: 2026-12-10T20:28
+updated: 2026-12-10T22:12
+flashcards:
+  q-cids:
+    nid: 1796911979542
+    hash: vxwav7im
+    sync: bhh2fqkd
+  q-3mig:
+    nid: 1796911979573
+    hash: 9s66w67m
+    sync: du8yhjgf
+  q-8xbq:
+    nid: 1796911979606
+    hash: q5rx644v
+    sync: 4utk89eh
+  q-sj3m:
+    nid: 1796911979633
+    hash: qjeqqfai
+    sync: eujia82i
 ---
 ```
 Kconfig：描述配置项和规则
@@ -218,7 +235,7 @@ rg -n 'CC_DEBUG|CONFIG_DEVICE' \
 
 ## 实验与延伸（2026-12-09 补充）
 
-- **已实证**：关掉 TRACE 再跑 syncconfig，ITRACE/MTRACE/TRACE_START/TRACE_END/ITRACE_COND 在三个文件里**全部整行消失**，不是压回 not set（「压回 not set」的预测被实测推翻）。过程与真实输出见 [[kconfig 闭环实验会话历程]]。机制解释（推断）：依赖不满足 → 选项不可见 → 无「选择」可记。
+- **已实证**：关掉 TRACE 再跑 syncconfig，ITRACE/MTRACE/TRACE_START/TRACE_END/ITRACE_COND 在三个文件里**全部整行消失**，不是压回 not set（「压回 not set」的预测被实测推翻）。过程与真实输出见 [[实验：依赖关闭时 kconfig 怎么处理已选子项]]。机制解释（推断）：依赖不满足 → 选项不可见 → 无「选择」可记。
 - 关闭为什么必须整行不写：Makefile 的 `$(if)` 判非空不判真假，写 `=n`/`=0` 反而关不掉 → [[为什么关闭的配置项整行消失而不是写 n：$(if) 判非空不判真假，写 =n 反而关不掉]]
 - 手工改生成物必被覆盖、手工改 `.config` 会活 → [[为什么手工改 auto.conf 会消失而改 .config 不会：生成物每次整个重写，输入才是源头]]
 - 易混点记忆钩子：看语法认消费者（`=y`→make、`#define`→C，`.h` 只能是 C）；动词分工：mconf 显示/保存，conf 生成；没有选择时，规则里的默认值说了算。
@@ -228,12 +245,16 @@ rg -n 'CC_DEBUG|CONFIG_DEVICE' \
 
 > [!CARD]- Kconfig 文件和 .config 各保存什么？
 > Kconfig 保存选项规则（类型/默认值/依赖）；.config 保存当前选择。
+^q-cids
 
 > [!CARD]- auto.conf 生成给谁用？
 > Makefile（作为变量控制编译参数、源文件选择）。
+^q-3mig
 
 > [!CARD]- autoconf.h 生成给谁用？
 > C 代码（作为宏控制条件编译）。
+^q-8xbq
 
 > [!CARD]- `.config` 里 `# CONFIG_X is not set` 是什么意思？
 > 配置工具记录“该项未开启”的约定格式，不是普通注释。
+^q-sj3m

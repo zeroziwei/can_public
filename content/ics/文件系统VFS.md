@@ -1,6 +1,19 @@
 ---
 created: 2026-11-24T16:23
-updated: 2026-12-08T19:37
+updated: 2026-12-10T22:12
+flashcards:
+  q-di3m:
+    nid: 1796911977800
+    hash: pddx7p5g
+    sync: 6f3nfrjr
+  q-3wye:
+    nid: 1796911977829
+    hash: 6g8i2cwi
+    sync: c2ms2u28
+  q-jmd9:
+    nid: 1796911977861
+    hash: vc9u4pg2
+    sync: jb3pmvq9
 ---
 下一组是 **VFS：让文件表决定“怎样读写这个文件”**。先把串口写入接进去。[对应讲义](https://nju-projectn.github.io/ics-pa-gitbook/ics2026/3.4.html)
 
@@ -89,9 +102,12 @@ write(1, "Hi", 2)
 
 > [!CARD]- VFS 抽象的是什么？
 > 各真实文件系统的差异，用一组统一 API 描述文件操作。
+^q-di3m
 
 > [!CARD]- Nanos-lite 的 VFS 靠什么决定“这个文件怎么读写”？
 > Finfo 中的 read/write 函数指针。
+^q-3wye
 
 > [!CARD]- Finfo 的读写函数指针为 NULL 表示什么？
 > 普通文件，走 ramdisk API 读写。
+^q-jmd9

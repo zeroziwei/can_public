@@ -1,6 +1,19 @@
 ---
 created: 2026-11-19T17:19
-updated: 2026-12-08T19:37
+updated: 2026-12-10T22:13
+flashcards:
+  q-hq2a:
+    nid: 1796911980257
+    hash: jpk9338f
+    sync: 2xeb3jgq
+  q-69y7:
+    nid: 1796911980317
+    hash: teu4c3m4
+    sync: sh2824si
+  q-g4ic:
+    nid: 1796911980353
+    hash: bgex2uua
+    sync: hk2cxwk4
 ---
 DiffTest 的核心是：让 NEMU 和参考模拟器执行相同程序，每执行一条指令，就比较两边的状态。
 
@@ -74,9 +87,12 @@ bool isa_difftest_checkregs(CPU_state *ref_r, vaddr_t pc) {
 
 > [!CARD]- DiffTest 的核心机制是什么？
 > 让 NEMU 和参考模拟器跑同一程序，每执行一条指令比较两边状态。
+^q-hq2a
 
 > [!CARD]- DiffTest 中 DUT 和 REF 分别指谁？
 > DUT 是被测的 NEMU；REF 是参考实现（RV32 项目用 Spike）。
+^q-69y7
 
 > [!CARD]- DiffTest 每条指令后比较什么？
 > 通用寄存器和 PC。
+^q-g4ic

@@ -1,6 +1,19 @@
 ---
 created: 2026-11-18T10:45
-updated: 2026-12-08T20:12
+updated: 2026-12-10T22:12
+flashcards:
+  q-tctq:
+    nid: 1796911979260
+    hash: 32jcnxir
+    sync: 75r6nh6j
+  q-eh5f:
+    nid: 1796911979293
+    hash: hcw7j7bt
+    sync: difgcvv4
+  q-u96x:
+    nid: 1796911979326
+    hash: qjdkgqtk
+    sync: 8ipnhjsa
 ---
 `nemu_state.state` 表示 **NEMU 当前处于什么执行状态**。它定义在 `nemu/include/utils.h:23`，一共有五种：
 
@@ -71,9 +84,12 @@ NEMU_END + halt_ret != 0  → HIT BAD TRAP
 
 > [!CARD]- NEMU_STOP 和 NEMU_END 的关键区别？
 > STOP 是暂停、可从当前 PC 继续；END 是客户程序结束，不能再继续。
+^q-tctq
 
 > [!CARD]- NEMU_END 是否代表测试成功？由什么判定？
 > 不一定；由 halt_ret 判定（0 为 GOOD TRAP，非 0 为 BAD TRAP）。
+^q-eh5f
 
 > [!CARD]- NEMU_ABORT 表示什么？
 > 模拟中检测到异常终止，如无效指令、DiffTest 不一致。
+^q-u96x

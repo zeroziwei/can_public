@@ -1,7 +1,24 @@
 ---
 generated-by: icap-agent
 created: 2026-12-04T17:10
-updated: 2026-12-08T19:37
+updated: 2026-12-10T22:12
+flashcards:
+  q-mwdj:
+    nid: 1796911979386
+    hash: jjfdrnmn
+    sync: udabn3f4
+  q-dmu4:
+    nid: 1796911979417
+    hash: mc4wvxbt
+    sync: m8wq4zr4
+  q-a32j:
+    nid: 1796911979449
+    hash: zphkbevm
+    sync: ryexh9mz
+  q-fqtk:
+    nid: 1796911979480
+    hash: csz54t3q
+    sync: 7dd6kajc
 ---
 客户程序里的 `putch('A')` 与 `*(char *)0x80000100 = 'A'` 用的是同一条访存指令，区别只在地址：地址空间并非全部是内存，其中一些地址被登记为设备的寄存器，写入它们就等于和设备对话，这就是 **内存映射 I/O（MMIO）**。RISC-V 没有独立的 `in`/`out` 指令（x86 那套叫端口 I/O），所以设备只能挤进地址空间，借用普通的 load/store 访问——你实现的 `sb` 因此天然就是“串口发送指令”。
 
@@ -36,12 +53,16 @@ Related: [[串口]], [[设备寄存器]], [[时钟设备]], [[AM]], [[实现库�
 
 > [!CARD]- MMIO 的本质是什么？
 > 部分地址被登记为设备寄存器，读写这些地址就是访问设备。
+^q-mwdj
 
 > [!CARD]- RISC-V 为什么用 MMIO 而不是端口 I/O？
 > 没有独立的 in/out 指令，设备只能借用普通 load/store 访问。
+^q-dmu4
 
 > [!CARD]- 访问设备寄存器的指针为什么加 `volatile`？
 > 防止编译器把对设备的重复读写合并或省略。
+^q-a32j
 
 > [!CARD]- 设备开关关闭时写设备地址会怎样？
 > 直接触发越界报错，不是“写了没反应”。
+^q-fqtk

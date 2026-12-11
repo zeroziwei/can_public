@@ -1,6 +1,15 @@
 ---
 created: 2026-11-21T16:23
-updated: 2026-12-08T16:51
+updated: 2026-12-10T22:13
+flashcards:
+  q-992f:
+    nid: 1796911980133
+    hash: pg2b5rus
+    sync: qzx4dpii
+  q-xyrq:
+    nid: 1796911980166
+    hash: ggkcvtqc
+    sync: kwv2pwy3
 ---
 Linux 运行一个 ELF 程序时，并不是简单地把整个文件一次性读进内存，而是由内核根据 ELF 文件里的**程序头表**，把需要的部分映射到进程的虚拟内存中。大致流程如下：
 
@@ -89,6 +98,8 @@ shell 调用 execve
 
 > [!CARD]- Linux 内核装载 ELF 时，依据程序头描述的段（segment）还是节（section）？
 > 依据程序头描述的段（segment）；节主要服务编译/链接，运行时内核按段装载。
+^q-992f
 
 > [!CARD]- 动态链接的 ELF 程序，内核先从哪里开始执行？
 > 先映射并执行动态链接器（如 `ld-linux`），由它加载共享库、处理重定位，再进入程序入口；静态链接则直接进入程序入口。
+^q-xyrq

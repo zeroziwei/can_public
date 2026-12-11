@@ -1,7 +1,32 @@
 ---
 source: https://docs.riscv.org/reference/isa/v20260120/priv/priv-csrs.html
 created: 2026-11-20T15:52
-updated: 2026-12-08T19:37
+updated: 2026-12-10T22:13
+flashcards:
+  q-p9yq:
+    nid: 1796911980562
+    hash: 8y8izu5u
+    sync: zyt5jnwp
+  q-6rtq:
+    nid: 1796911980597
+    hash: he8g5tuh
+    sync: btvx35iu
+  q-yite:
+    nid: 1796911980622
+    hash: b9d6kcfi
+    sync: c8ggrncp
+  q-cw6z:
+    nid: 1796911980654
+    hash: e5hhcexr
+    sync: uvx53seq
+  q-yzms:
+    nid: 1796911980684
+    hash: e2ya3x47
+    sync: nkjb3ph9
+  q-4myf:
+    nid: 1796911980713
+    hash: iaurfmrf
+    sync: myez64af
 ---
 
 ```
@@ -60,18 +85,24 @@ static word_t *csr_ptr(uint32_t addr) {
 
 > [!CARD]- RISC-V 的 mtvec 回答什么问题？
 > 接下来去哪里处理异常（陷阱入口基址）。
+^q-p9yq
 
 > [!CARD]- RISC-V 的 mepc 回答什么问题？
 > 发生异常时执行到哪条指令，返回时从哪继续。
+^q-6rtq
 
 > [!CARD]- RISC-V 的 mcause 回答什么问题？
 > 为什么进入异常处理（陷阱原因）。
+^q-yite
 
 > [!CARD]- RISC-V 的 mstatus 回答什么问题？
 > 当前机器状态、返回时要恢复哪些状态。
+^q-cw6z
 
 > [!CARD]- CSR 指令用什么定位目标寄存器？最多多少个？
 > 指令中的 12 位 CSR 地址，最多 4096 个。
+^q-yzms
 
 > [!CARD]- 权限不足访问 CSR、或写只读 CSR，会怎样？
 > 可能引发异常。
+^q-4myf

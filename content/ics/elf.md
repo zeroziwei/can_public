@@ -4,8 +4,14 @@ flashcards:
     nid: 1796462087259
     hash: fnaew4iq
     sync: v2dyvzem
-created: 2026-11-19T10:20
-updated: 2026-12-09T15:48
+
+  q-zmyj: { nid: 1796911979885, hash: aa3kj839, sync: 2pqp6isw }
+  q-vtm5: { nid: 1796911979921, hash: yvpk3c5g, sync: 7ceq4ugn }
+  q-j479: { nid: 1796911979962, hash: jykk8wmv, sync: iij9nmhd }
+  q-8v58: { nid: 1796911979993, hash: 84vjmmua, sync: gnfw33ji }
+  q-agz4: { hash: 3tyase3k }created: 2026-11-19T10:20
+
+  q-agz4: { nid: 1796911980041, hash: 3tyase3k, sync: qk6s8iwt }updated: 2026-12-09T15:48
 ---
 >[!note] take away message
 >GDB 读 ELF 的符号/调试信息 → 帮你看懂程序 
@@ -470,18 +476,23 @@ shdrs[1].sh_link == 0;
 
 > [!CARD]- ELF 中，`e_shoff` 与节头的 `sh_offset` 分别表示什么位置？
 > `e_shoff` 是整张节头表在文件中的字节偏移；`sh_offset` 是某一个节的内容在文件中的字节偏移。
+^q-zmyj
 
 > [!CARD]- ELF 中，`e_shentsize`、`sh_entsize`、`sh_size` 分别表示什么大小？
 > `e_shentsize` 是一个节头表项（`Elf32_Shdr`）的大小；`sh_entsize` 是当前节每个表项（如符号项）的大小；`sh_size` 是当前节整个内容的大小。
+^q-vtm5
 
 > [!CARD]- ELF 中 `.shstrtab` 和 `.strtab` 分别保存什么？
 > `.shstrtab` 保存节名（`.text`、`.symtab` 等）；`.strtab` 保存符号名（`main`、`_start` 等）。
+^q-j479
 
 > [!CARD]- 节头的 `sh_name` 配合文件头哪个字段，如何得到节名？
 > 用 `e_shstrndx` 找到 `.shstrtab` 的节头，再从 `sh_offset + sh_name` 处读取；`sh_name` 是名字在表内的偏移。
+^q-8v58
 
 > [!CARD]- 符号表项 `st_name` 如何配合 `sh_link` 得到符号名？
 > 用符号表节头的 `sh_link` 找到配套 `.strtab` 节头，再从 `.strtab` 内容 + `st_name` 处读取。
+^q-agz4
 
 ## 相关
 

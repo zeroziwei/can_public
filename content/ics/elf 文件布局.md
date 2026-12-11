@@ -1,6 +1,19 @@
 ---
 created: 2026-11-21T16:40
-updated: 2026-12-08T16:51
+updated: 2026-12-10T22:13
+flashcards:
+  q-czzv:
+    nid: 1796911980407
+    hash: 58m4yfuw
+    sync: u88yxeir
+  q-sa8d:
+    nid: 1796911980435
+    hash: bnwfwmbu
+    sync: 3a3mv93s
+  q-7zbj:
+    nid: 1796911980470
+    hash: 794apucm
+    sync: mne4bhbx
 ---
 拿你编译好的 `dummy-riscv32` 举例。在项目根目录执行这条命令，可以看到文件开头的原始字节：
 
@@ -84,9 +97,12 @@ assert(eh.e_machine == EM_RISCV);
 
 > [!CARD]- ELF 文件开头的魔数（4 字节）是什么？
 > `7f 45 4c 46`（即 `0x7f`、`'E'`、`'L'`、`'F'`）。
+^q-czzv
 
 > [!CARD]- 校验 ELF 时，`e_ident[EI_CLASS]` 和 `e_ident[EI_DATA]` 分别检查什么？
 > `EI_CLASS` 位置检查位数（1=32 位，2=64 位）；`EI_DATA` 位置检查字节序（1=小端）。
+^q-sa8d
 
 > [!CARD]- ELF 文件头中哪两个字段分别判断“是否可执行”和“目标架构”？
 > `e_type == ET_EXEC` 判断可执行文件；`e_machine == EM_RISCV` 判断架构是 RISC-V。
+^q-7zbj
