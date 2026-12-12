@@ -1,6 +1,6 @@
 ---
 created: 2026-12-10T21:04
-updated: 2026-12-10T22:12
+updated: 2026-12-11T21:55
 source: deepseek-harness 代码考古 · CI/CD 站
 flashcards:
   q-4gj4:
@@ -85,7 +85,7 @@ const INSTALL_SECTIONS = ['dependencies', 'optionalDependencies'] as const
 ## 相关
 
 - [[CI 与 CD 各解决什么问题：合并前自动关卡，合并后自动发货]]
-- [[merge skew 是什么：各 PR 对旧 master 验证，合并结果没人测过]]
+- [[merge queue是什么：各 PR 对旧 master 验证，合并结果没人测过]]
 - [[deepseek-harness 代码考古历程]]
 
 ## Anki 卡片

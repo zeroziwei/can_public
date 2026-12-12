@@ -1,6 +1,6 @@
 ---
 created: 2026-11-21T16:40
-updated: 2026-12-10T22:13
+updated: 2026-12-11T22:49
 flashcards:
   q-czzv:
     nid: 1796911980407
@@ -106,3 +106,9 @@ assert(eh.e_machine == EM_RISCV);
 > [!CARD]- ELF 文件头中哪两个字段分别判断“是否可执行”和“目标架构”？
 > `e_type == ET_EXEC` 判断可执行文件；`e_machine == EM_RISCV` 判断架构是 RISC-V。
 ^q-7zbj
+
+> [!CARD]- ELF 文件头中的 `e_shoff` 指向什么？
+> 指向整张节头表在 ELF 文件中的起始位置；它是从文件开头算起的字节偏移。
+
+> [!CARD]- 某个 ELF 节头中的 `sh_offset` 指向什么？
+> 指向该节内容在 ELF 文件中的起始位置；它是从文件开头算起的字节偏移。

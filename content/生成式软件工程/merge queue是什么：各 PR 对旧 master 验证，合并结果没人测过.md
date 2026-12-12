@@ -1,7 +1,10 @@
 ---
 created: 2026-12-10T21:04
-updated: 2026-12-10T22:12
+updated: 2026-12-11T21:55
 source: deepseek-harness 代码考古 · CI/CD 站
+aliases:
+  - merge skew
+  - 合并偏斜
 flashcards:
   q-4dnh:
     nid: 1796911975398
@@ -19,6 +22,10 @@ flashcards:
 > 后续追问：「merge skew 是什么？」——术语与定义没对上。
 
 **结论：merge skew（合并偏斜）= 每个 PR 对着「自己开发时的旧 master」验证，却合入「已被别人更新的新 master」——验证对象和落地对象错位。A 测的是 M0+A，B 测的是 M0+B，最终存在的 M0+A+B 从没被测试过；两个绿灯都是真的，红灯也是真的。**
+
+
+
+
 
 ## 时间线
 
@@ -64,3 +71,10 @@ PR B:  基于 M0 开发（不知道 A），对着 M0 测试 ✅
 > [!CARD]- merge skew 的两种解法？
 > 合并后复查（dsh：Policy / Recheck、ci-master）；合并前预演（Policy / Pre-Merge Check 先试合并再测）。
 ^q-q42w
+
+```icap-ask
+id: qx2t4zl4lm
+kind: request
+---
+向 Agent 的请求
+```

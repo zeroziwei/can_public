@@ -1,7 +1,7 @@
 ---
 title: Agent 安全设计
 created: 2026-12-07T11:06
-updated: 2026-12-08T17:05
+updated: 2026-12-11T21:41
 tags:
   - 面试
   - Agent
@@ -199,3 +199,10 @@ Sandbox虽然是Agent里面的一个重要模块，但是在Agent开发里面问
 > [!CARD]- Agent 安全设计的两个主要方向是什么？
 > 工具调用权限（能不能调）与沙箱（实际能做什么）。
 ^q-5r4q
+
+```icap-ask
+id: qngr3iqz8e
+kind: request
+---
+向 Agent 的请求
+```

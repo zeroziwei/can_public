@@ -1,6 +1,6 @@
 ---
 created: 2026-12-10T21:04
-updated: 2026-12-10T22:12
+updated: 2026-12-11T21:55
 source: deepseek-harness 代码考古 · CI/CD 站
 flashcards:
   q-efic:
@@ -52,7 +52,7 @@ deepseek-harness 的 `.github/workflows/ci.yml` 骨架与此完全相同，只�
 ## 相关
 
 - [[测试和批准各审什么：机器查能不能跑，审查查该不该要]]
-- [[merge skew 是什么：各 PR 对旧 master 验证，合并结果没人测过]]
+- [[merge queue是什么：各 PR 对旧 master 验证，合并结果没人测过]]
 - [[审查工作流为什么用 pull_request_target：规则文件有两个版本，触发器决定执行哪份]]
 - [[发布火车怎么发车：发布本身也是 PR，被依赖者先上架]]
 - [[软件工程术语表]]
