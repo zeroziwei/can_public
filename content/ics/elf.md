@@ -1,8 +1,11 @@
 ---
 created: 2026-11-19T10:20
-updated: 2026-12-12T15:14
+updated: 2026-12-14T16:00
 flashcards:
 ---
+![[ELF 文件布局与符号查找（全局联动版）.html]]
+![[ELF 文件布局与符号查找（节名联动版）.html]]
+![[ELF 文件布局与符号查找（Shdr 数组版）.html]]
 
 # ELF：从文件地图到符号名
 
@@ -44,7 +47,7 @@ ELF 文件
 | 字符串表               | String Table；常见节名 `.strtab`、`.shstrtab`                                           | 一个节的内容                            | 保存符号名或节名；字符串以 `\0` 结尾                                                                        |
 | `shstrtab`         | **section header string table** 的缩写，意思是"节头字符串表"。                                  | 一个节的内容                            | 它是一个特殊的字符串表，专门存放**各个节的名字**。比如 `.text`、`.data`、`.symtab` 这些字符串，都集中放在 `.shstrtab` 里，用 `\0` 分隔。 |
 | `ehdr`             | ELF Header 的代码变量名<br>ehdr = ELF header                                            | C 代码中，类型通常为 `Elf32_Ehdr`          | 保存读入内存的 ELF 文件头                                                                              |
-| `shdrs`            | Section Headers 的代码变量名                                                            | C 代码中的节头数组                        | `shdrs[i]` 是第 `i` 个节头                                                                        |
+| `shdrs`            | Section Headers 的代码变量名                                                            | C 代码中的节头数组`[Elf32_Shdr]`          | `shdrs[i]` 是第 `i` 个节头                                                                        |
 | `e_shoff`          | `e` = ELF header 字段前缀；`sh` = section header；`off` = offset（偏移）                    | ELF 文件头 `Elf32_Ehdr`              | 节头表在文件中的起始字节偏移                                                                               |
 | `e_shentsize`      | `e` = ELF header；`sh` = section header；`ent` = entry（表项）；`size` = 大小              | ELF 文件头 `Elf32_Ehdr`              | 一个节头表项的字节数                                                                                   |
 | `e_shnum`          | `e` = ELF header；`sh` = section header；`num` = number（数量）                         | ELF 文件头 `Elf32_Ehdr`              | 节头表的表项数量（普通编号情形）                                                                             |
