@@ -1,7 +1,33 @@
 ---
 created: 2026-11-19T10:20
-updated: 2026-12-14T16:00
+updated: 2026-12-17T11:28
 flashcards:
+  q-rf9x:
+    hash: cjy84p4y
+  q-zmyj:
+    hash: u84rsv5t
+  q-vtm5:
+    nid: 1797478113170
+    hash: ihiahaif
+    sync: ih8abuqr
+  q-j479:
+    hash: pgeyii9k
+  q-8v58:
+    hash: a7i4bfb9
+  q-agz4:
+    hash: 6jxp76ny
+  q-peut:
+    nid: 1797478113289
+    hash: ygx9ugja
+    sync: yj7creu9
+  q-uunj:
+    nid: 1797478113323
+    hash: wj8f6m6a
+    sync: jub2ec5a
+  q-6tug:
+    nid: 1797478113352
+    hash: zpg3g4zu
+    sync: fr4v5kdq
 ---
 ![[ELF 文件布局与符号查找（全局联动版）.html]]
 ![[ELF 文件布局与符号查找（节名联动版）.html]]
@@ -319,6 +345,18 @@ xxd -g 1 -s 0x1418 -l 40 ../am-kernels/tests/cpu-tests/build/dummy-riscv32-nemu.
 > [!CARD]- 符号表项 `st_name` 如何配合 `sh_link` 得到符号名？
 > 用符号表节头的 `sh_link` 找到配套 `.strtab` 节头，再从 `.strtab` 内容 + `st_name` 处读取。
 ^q-agz4
+
+> [!CARD]- ELF 中，想知道符号表里每个符号项占多少字节，该看哪个字段？
+> `sh_entsize`：当前节每个表项（如一个 `Elf32_Sym`）的大小。
+^q-peut
+
+> [!CARD]- ELF 中，遍历节头表从第 i 个节头跳到第 i+1 个，步长由哪个字段给出？
+> `e_shentsize`：一个节头表项（`Elf32_Shdr`）的字节数。
+^q-uunj
+
+> [!CARD]- ELF 中，要把某节内容整个读入内存，总字节数看哪个字段？
+> `sh_size`：当前节整个内容的大小。
+^q-6tug
 
 ## 相关
 

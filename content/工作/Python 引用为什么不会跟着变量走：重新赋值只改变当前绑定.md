@@ -3,7 +3,7 @@ tags:
   - Python
   - ForgePilot
 created: 2026-12-16T16:45
-updated: 2026-12-16T16:45
+updated: 2026-12-16T21:41
 ---
 
 # Python 引用为什么不会跟着变量走：重新赋值只改变当前绑定
@@ -88,3 +88,43 @@ print(ctx.search, agent.ctx.search)
 同样的道理也能解释 `result = d.setdefault("search_code", set())`。它返回字典里那个集合，随后执行 `result.add("review_plugin")`，从字典里也能看到新增成员。
 
 下一步把字典换成函数对象，看看 [[Python 高阶函数为什么传函数名：把调用时机交给接收方|为什么传入函数名就能让框架稍后调用它]]。
+
+## Anki 卡片
+
+````flashcard
+front:
+下面的 Python 代码输出什么？为什么？
+
+```python
+a = [1, 2, 3]
+b = a
+
+a = [4, 5, 6]
+
+print(b)
+```
+
+back:
+输出 `[1, 2, 3]`。重新赋值只改变了 `a` 的绑定，`b` 依然指向原来的列表。
+````
+
+````flashcard
+front:
+修改 ctx 的属性后，下面的 Python 代码输出什么？为什么？
+
+```python
+class Context:
+    pass
+
+ctx = Context()
+ctx.search = "企业检索"
+
+agent_ctx = ctx
+ctx.search = "本地检索"
+
+print(agent_ctx.search)
+```
+
+back:
+输出「本地检索」。`agent_ctx` 和 `ctx` 指向同一个对象，修改它的属性后，通过两个名字都能读到新值。
+````

@@ -2,6 +2,17 @@
 tags:
   - Python
   - ForgePilot
+created: 2026-12-16T16:45
+updated: 2026-12-16T21:38
+flashcards:
+  q-fe7c:
+    nid: 1797428087006
+    hash: ma8q54rd
+    sync: hbjgi42x
+  q-utbf:
+    nid: 1797428087039
+    hash: cnyfzfey
+    sync: ymgxp5xu
 ---
 
 # Python 装饰器什么时候执行：定义时装饰，调用时运行函数体
@@ -91,3 +102,57 @@ logger ()
 实际装饰器用 `*tools` 收集多个位置参数，去重后存为元组。`logger` 没有装饰器，直接访问 `logger.requires` 会抛出 `AttributeError`。`getattr` 的第三个参数提供了默认值。用 `()` 或 `[]` 都能让后续的 `for` 循环执行零次，换成 `None` 就无法遍历。
 
 至此框架已经知道两个插件分别需要什么，两个插件的函数体都还没执行。真正的启动发生在 `Context.load` 检查完依赖并执行 `plugin(scope)` 时。
+
+## Anki 卡片
+
+````flashcard
+front:
+去掉 @ 语法，如何按执行顺序展开下面的定义？
+
+```python
+@requires("database")
+def memory_plugin(scope):
+    ...
+```
+
+back:
+```python
+decorator = requires("database")
+
+def memory_plugin(scope):
+    ...
+
+memory_plugin = decorator(memory_plugin)
+```
+第一次调用得到装饰器。创建原始函数对象后，第二次调用把它交给装饰器，并将返回值绑定到 `memory_plugin`。
+````
+^q-fe7c
+
+````flashcard
+front:
+下面的代码会按什么顺序打印哪些字母？为什么？
+
+```python
+def requires(name):
+    print("A")
+
+    def decorator(func):
+        print("B")
+        return func
+
+    return decorator
+
+@requires("database")
+def plugin():
+    print("C")
+
+print("D")
+```
+
+back:
+依次输出 `A`、`B`、`D`。
+- 定义时先调用装饰器工厂 `requires`，再调用 `decorator`。
+- 装饰器直接返回原函数，未调用它，所以没有 `C`。
+- 最后执行函数外的 `print("D")`。
+````
+^q-utbf

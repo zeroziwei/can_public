@@ -2,6 +2,17 @@
 tags:
   - Python
   - ForgePilot
+created: 2026-12-16T16:45
+updated: 2026-12-16T21:38
+flashcards:
+  q-8fvk:
+    nid: 1797428078508
+    hash: 5d5kva5n
+    sync: hk2n8v6z
+  q-bbdn:
+    nid: 1797428078527
+    hash: nswexsz3
+    sync: ivytbr9u
 ---
 
 # Python 高阶函数为什么传函数名：把调用时机交给接收方
@@ -77,3 +88,46 @@ print(execute(make_adder(20)))
 - 最后一行说明了什么时候可以加括号。`make_adder(20)` 的返回值恰好是一个函数，所以 `execute` 可以继续调用它。
 
 带参数的 [[Python 装饰器什么时候执行：定义时装饰，调用时运行函数体|装饰器]] 也使用了这个技巧。先调用工厂得到函数，再把原始函数交给它。
+
+## Anki 卡片
+
+````flashcard
+front:
+假设 scope 已定义。分别执行下面两种写法时，load 收到什么？插件何时执行？
+
+```python
+def plugin(scope):
+    print("启动插件")
+
+# 写法一
+load(plugin)
+
+# 写法二
+load(plugin(scope))
+```
+
+back:
+- `load(plugin)` 传入函数对象。是否调用、何时调用由 `load` 决定。
+- `load(plugin(scope))` 先执行插件，打印“启动插件”。插件没写 `return`，所以传给 `load` 的是 `None`。
+````
+^q-8fvk
+
+````flashcard
+front:
+调用 execute(double) 时，哪个是高阶函数？哪个是回调函数？如何判断？
+
+```python
+def execute(func):
+    return func(5)
+
+def double(x):
+    return x * 2
+
+execute(double)
+```
+
+back:
+- `execute` 是高阶函数，因为它接收函数作为参数。返回函数也能构成高阶函数。
+- `double` 在这里充当回调，因为它被交给 `execute` 调用。
+````
+^q-bbdn

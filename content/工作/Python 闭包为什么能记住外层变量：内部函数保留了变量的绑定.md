@@ -2,6 +2,17 @@
 tags:
   - Python
   - ForgePilot
+created: 2026-12-16T16:45
+updated: 2026-12-16T21:38
+flashcards:
+  q-nz5c:
+    nid: 1797428084687
+    hash: fx5gweky
+    sync: qiswsmpg
+  q-s8jc:
+    nid: 1797428084716
+    hash: 4gq83fxh
+    sync: zt5hmj37
 ---
 
 # Python 闭包为什么能记住外层变量：内部函数保留了变量的绑定
@@ -98,3 +109,46 @@ print(outer(10))
 `inner` 捕获了 `x`，即使在 `outer` 结束前就调用它，闭包仍然成立。这个例子里 `outer` 接收数字，返回数字。把最后的 `return inner(5)` 改成 `return inner`，它才会把函数交给调用方。
 
 **判断闭包就看捕获了什么变量，判断[[Python 高阶函数为什么传函数名：把调用时机交给接收方|高阶函数]]就看有没有接收或返回函数。**
+
+## Anki 卡片
+
+````flashcard
+front:
+假设 x 是数字。inner 是闭包吗？outer 是高阶函数吗？分别说明原因。
+
+```python
+def outer(x):
+    def inner(y):
+        return x + y
+
+    return inner(5)
+```
+
+back:
+- `inner` 是闭包，因为它捕获了外层变量 `x`。形成闭包不要求外层返回内部函数。
+- `outer` 接收数字，返回的也是数字，没有接收或返回函数，因此不属于高阶函数。
+````
+^q-nz5c
+
+````flashcard
+front:
+下面的代码输出什么？为什么？
+
+```python
+def outer():
+    x = 10
+
+    def inner():
+        return x
+
+    x = 20
+    return inner
+
+f = outer()
+print(f())
+```
+
+back:
+输出 `20`。闭包保留了对外层变量 `x` 的绑定，调用时读到的是这个绑定的当前值。
+````
+^q-s8jc
