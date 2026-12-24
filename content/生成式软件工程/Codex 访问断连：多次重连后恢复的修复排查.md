@@ -1,6 +1,6 @@
 ---
 created: 2026-12-12T09:58
-updated: 2026-12-12T10:04
+updated: 2026-12-19T15:52
 tags:
   - bugfix
 ---
@@ -11,6 +11,8 @@ Warning: Falling back from WebSockets to HTTPS transport. request timed out code
 在obisidian 中配置了这样的环境变量
 
 ![[Pasted image 20261212100335.png]]
+
+
 
 
 ```
